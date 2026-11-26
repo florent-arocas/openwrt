@@ -81,12 +81,12 @@
 
 		xgmac1: port@1 {
 			reg = <1>;
-			phy-mode = "2500base-x";
+			phy-mode = "sgmii";
 			managed = "in-band-status";
 			label = "lan";
-			phy-handle = <&phy14>;
+			phy-handle = <&phy20>;
 			pcs-handle = <&pcs0_ch0>;
-			local-mac-address = [00 00 00 00 00 00];
+			local-mac-address = [76 f9 2c 7e 2c d0];
 			clocks = <&nsscc NSS_CC_PORT1_MAC_CLK>,
 				 <&nsscc NSS_CC_PORT1_RX_CLK>,
 				 <&nsscc NSS_CC_PORT1_TX_CLK>;
@@ -113,9 +113,8 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&mdio1_pins>;
 
-	phy14: ethernet-phy@e {
-		compatible = "ethernet-phy-id004d.d101";
-		reg = <14>;
+	phy20: ethernet-phy@14 {
+		reg = <20>;
 		reset-gpios = <&tlmm 25 GPIO_ACTIVE_LOW>;
 		reset-assert-us = <10000>;
 		reset-deassert-us = <150000>;
@@ -128,17 +127,14 @@
 
 &pcie1 {
 	status = "okay";
-	num-lanes = <1>;
 
 	perst-gpios = <&tlmm 47 GPIO_ACTIVE_LOW>;
-	wake-gpios = <&tlmm 48 GPIO_ACTIVE_LOW>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie1_pins>;
 
 	pcie@0 {
 		wifi@0,0 {
 			reg = <0x00010000 0 0 0 0>;
-
 			qcom,calibration-variant = "Ubiquiti-U7-Pro-5G-6G";
 			qcom,split-phy;
 		};
@@ -154,12 +150,6 @@
 };
 
 &pcie1_phy {
-	reg = <0x004b1000 0x800>;
-	num-lanes = <1>;
-
-	qti,multiplexed-phy;
-	phy-ahb-shared-reset;
-
 	status = "okay";
 };
 
