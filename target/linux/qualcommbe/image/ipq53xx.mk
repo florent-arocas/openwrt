@@ -25,7 +25,7 @@ endef
 define Device/ubnt_u7-pro
 	DEVICE_VENDOR := Ubiquiti
 	DEVICE_MODEL := UniFi U7 Pro
-	DEVICE_DTS_CONFIG := config-a6a4
+	DEVICE_DTS_CONFIG := config@a682
 	SOC := ipq5332
 	SUPPORTED_DEVICES += ubnt,u7-pro
 	DEVICE_PACKAGES := e2fsprogs f2fsck fitblk mkf2fs \

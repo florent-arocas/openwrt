@@ -86,7 +86,8 @@
 			label = "lan";
 			phy-handle = <&phy20>;
 			pcs-handle = <&pcs0_ch0>;
-			local-mac-address = [76 f9 2c 7e 2c d0];
+			nvmem-cells = <&macaddr_eeprom_0>;
+			nvmem-cell-names = "mac-address";
 			clocks = <&nsscc NSS_CC_PORT1_MAC_CLK>,
 				 <&nsscc NSS_CC_PORT1_RX_CLK>,
 				 <&nsscc NSS_CC_PORT1_TX_CLK>;
@@ -273,6 +274,22 @@
 				label = "0:EEPROM";
 				reg = <0x400000 0x10000>;
 				read-only;
+
+				nvmem-layout {
+					compatible = "fixed-layout";
+					#address-cells = <1>;
+					#size-cells = <1>;
+
+					macaddr_eeprom_0: macaddr@0 {
+						reg = <0x0 0x6>;
+					};
+
+					macaddr_eeprom_6: macaddr@6 {
+						compatible = "mac-base";
+						reg = <0x6 0x6>;
+						#nvmem-cell-cells = <1>;
+					};
+				};
 			};
 		};
 	};
