@@ -135,7 +135,7 @@
 	pcie@0 {
 		wifi@0,0 {
 			reg = <0x00010000 0 0 0 0>;
-			qcom,calibration-variant = "Ubiquiti-U7-Pro-5G-6G";
+			qcom,calibration-variant = "Ubiquiti-U7-Pro";
 			qcom,split-phy;
 		};
 	};
