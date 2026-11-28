@@ -11,7 +11,6 @@
 
 	aliases {
 		serial0 = &blsp1_uart0;
-		ethernet1 = &xgmac1;
 		led-boot = &led_status_white;
 		led-failsafe = &led_status_white;
 		led-running = &led_status_white;
